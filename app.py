@@ -1,70 +1,80 @@
-from tkinter import *
+import tkinter as tk
 
-class Application:
-    def __init__(self):
-        self.root = Tk()
-        self.root.title("GraphicDB")
-        self.root.geometry("600x600")
-        self.root.resizable(False, False)
-        self.root.iconbitmap("logo.ico")
+window = tk.Tk()
+window.geometry("850x635")
+window.resizable(False,False)
+window.title("DataGraph")
+window.grid_propagate(False)
 
-        self.active = "#3579CD"
-        self.status = {"error": "red", "connected": "green"}
 
-        # --- FRAMES ---
-        self.top = Frame(self.root)
-        self.top.pack(side=TOP, pady=20)
+frame_left_panel = tk.Frame(window,width=150,height=630, bg="#ECEFF3")
+frame_main = tk.Frame(window,width=650,height=630, bg="#ECEFF3")
+frame_nav= tk.Frame(frame_left_panel, width=150, height=100, bg="#ECEFF3")
 
-        self.midle = Frame(self.root)
-        self.midle.pack(expand=True)
+frame_header = tk.Frame(frame_main, width=800, height=50, bg="blue")
+frame_graph = tk.Frame(frame_main, width=600, height=500, bg="white")
+#image 
 
-        self.bottom = Frame(self.root)
-        self.bottom.pack(side=BOTTOM, fill=X)
+image_logo=tk.PhotoImage(file="logo.png",)
 
-        # --- BUTTONS  ---
-        self.btn_pie = Button(self.top, text="Круговая диаграмма", command=self.show_pie, font=("Arial", 12))
-        self.btn_pie.pack(side=LEFT, padx=10)
+label_logo=tk.Label(frame_left_panel,
+                    text="DataGraph",
+                    fg="black",
+                    font=("Arial",16,"bold"),
+                    bg="#ECEFF3",
+                    image=image_logo,
+                    compound="left",
+                    )
 
-        self.btn_bar = Button(self.top, text="Столбчатая диаграмма", command=self.show_bar, font=("Arial", 12))
-        self.btn_bar.pack(side=LEFT, padx=10)
 
-        self.btn_line = Button(self.top, text="Линейная диаграмма", command=self.show_line, font=("Arial", 12))
-        self.btn_line.pack(side=LEFT, padx=10)
+btn_pie =tk.Button(frame_nav, 
+                    text="Круговая диаграмма", 
+                    font=("Arial", 10,"bold"),
+                    border=0,
+                    activeforeground="#5A5A5A")
 
-        # --- STATUS BAR ---
-        self.status_label = Label(
-            self.bottom,
-            text="Статус: Подключение к MongoDB",
-            fg=self.status["connected"],
-            font=("Arial", 10)
-        )
-        self.status_label.pack(pady=5)
+btn_bar =tk.Button(frame_nav, 
+                    text="Столбчатая диаграмма", 
+                    font=("Arial",10,"bold"),
+                    border=0,
+                    activeforeground="#5A5A5A")
 
-        self.show_pie()
-        self.root.mainloop()
+btn_line =tk.Button(frame_nav, 
+                    text="Линейная диаграмма", 
+                    font=("Arial", 10,"bold"),
+                    border=0,
+                    activeforeground="#5A5A5A")
 
-    def clear_midle(self):
-        for widget in self.midle.winfo_children():
-            widget.destroy()
+btn_sparkline =tk.Button(frame_nav, 
+                    text="Спарклайн", 
+                    font=("Arial", 10,"bold"),
+                    border=0,
+                    activeforeground="#5A5A5A")
 
-    def set_active(self, active_button):
-        for button in (self.btn_pie, self.btn_bar, self.btn_line):
-            button.config(bg="SystemButtonFace", fg="black")
-        active_button.config(bg=self.active, fg="white")
+btn_summary =tk.Button(frame_nav,
+                    text="Сводная таблица", 
+                    font=("Arial", 10,"bold"),
+                    border=0,
+                    activeforeground="#5A5A5A")
 
-    def show_pie(self):
-        self.clear_midle()
-        self.set_active(self.btn_pie)
-        Label(self.midle, text="Круговая диаграмма", font=("Arial", 20)).pack()
+H1_label=tk.Label(frame_main,
+                    text="Круговая диаграмма",
+                    bg="#ECEFF3",
+                    font=("Arial", 16,"bold"),
+                    )
 
-    def show_bar(self):
-        self.clear_midle()
-        self.set_active(self.btn_bar)
-        Label(self.midle, text="Столбчатая диаграмма", font=("Arial", 20)).pack()
+frame_header.grid(row=0,column=0, columnspan=2)
+frame_left_panel.grid(row=1,column=0)
+frame_main.grid(row=1,column=1)
 
-    def show_line(self):
-        self.clear_midle()
-        self.set_active(self.btn_line)
-        Label(self.midle, text="Линейная диаграмма", font=("Arial", 20)).pack()
 
-Application()
+label_logo.place(relx=0.5, rely=0.04, anchor="center")
+btn_pie.pack(pady=5,)
+btn_line.pack(pady=5)
+btn_bar.pack(pady=5)
+btn_sparkline.pack(pady=5)
+btn_summary.pack(pady=5)
+H1_label.place(relx=0.5, rely=0.04, anchor="center")
+frame_graph.place(relx=0.5, rely=0.5, anchor="center")
+frame_nav.place(relx=0.5, rely=0.5,anchor="center")
+window.mainloop()
